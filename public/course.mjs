@@ -54,7 +54,7 @@ mod('basis','Grundbegriffe & Auszahlung','Mission: Finanzierungsbedarf','wallet'
 choice(1,'Nennbetrag','Welche Größe muss vollständig getilgt werden?',['Auszahlungsbetrag','Darlehensnennbetrag','Nur Disagio'],1,'Der Nennbetrag ist die vereinbarte Rückzahlungsschuld.');
 match(1,'Begriffe verbinden','Ordnen Sie zu.',['Tilgung','Zinsen','Geldmittelabfluss','Disagio'],['Preis für Fremdkapital','Zins + Tilgung','Auszahlungsabschlag','Abbau der Schuld'],[3,0,1,2],'Tilgung = Schuldenabbau; Zins = Preis; Abfluss = Zins + Tilgung; Disagio = Abschlag.');
 num(2,'Auszahlung','ReLoop nimmt 80.000 € auf. Disagio 3 %. Ermitteln Sie Auszahlung und Disagio.',[['Auszahlung',77600],['Disagio',2400]],'Disagio = 80.000 € (Nennbetrag) · 0,03 = 2.400 €. Auszahlung = 80.000 € − 2.400 € = 77.600 €.');
-num(2,'Nennbetrag rückwärts','ReLoop benötigt 72.000 € ausgezahlt, Auszahlungskurs 96 %.',[['Nennbetrag',75000],['Disagio',3000]],'Nennbetrag = 72.000 € (Kapitalbedarf) ÷ 0,96 (Auszahlungskurs) = 75.000 €. Disagio = 75.000 € − 72.000 € = 3.000 €.');
+num(2,'Nennbetrag rückwärts','ReLoop benötigt 72.000 € ausgezahlt, Auszahlungskurs 96 %. Ermitteln Sie Nennbetrag und Disagio.',[['Nennbetrag',75000],['Disagio',3000]],'Nennbetrag = 72.000 € (Kapitalbedarf) ÷ 0,96 (Auszahlungskurs) = 75.000 €. Disagio = 75.000 € − 72.000 € = 3.000 €.');
 num(2,'Auszahlungskurs','Nennbetrag 90.000 €, Auszahlung 85.500 €. Berechnen Sie Disagio in Euro und Prozent.',[['Disagio',4500],['Disagiosatz',5,'%']], 'Disagio = 90.000 € − 85.500 € = 4.500 €. Satz = 4.500 € ÷ 90.000 € · 100 = 5 %.');
 num(2,'Zins und Tilgung','Restschuld zu Jahresbeginn 48.000 €, Zinssatz 4 %, Tilgung 12.000 €. Berechnen Sie die drei Größen.',[['Zinsen',1920],['Restschuld Ende',36000],['Abfluss',13920]],'Zinsen = 48.000 € · 0,04 = 1.920 €. Restschuld = 48.000 € − 12.000 € = 36.000 €. Abfluss = 12.000 € + 1.920 € = 13.920 €.');
 text(3,'Finanzierungslücke','ReLoop benötigt exakt 100.000 €. Die Bank bietet 100.000 € Nennbetrag bei 4 % Disagio. Beurteilen Sie, ob das Angebot ausreicht.','Auszahlung = 100.000 € · 0,96 = 96.000 €. Lücke = 4.000 €. Nennbetrag für Vollfinanzierung = 100.000 € ÷ 0,96 ≈ 104.166,67 €.');
@@ -159,6 +159,44 @@ num(2,'Finanzierungskosten','Zinsen gesamt 11.250 €, Disagio 6.000 €, Nennbe
 text(3,'Sicherheit begründen','Eine freie Grundschuld von 200.000 € besteht. Erklären Sie, warum sie grundsätzlich für einen neuen Kredit verwendet werden kann, und nennen Sie das Gesetz.','§§ 1191, 1192 BGB: nicht an Forderung gebunden, nach neuer Sicherungsvereinbarung wiederverwendbar; Wert und Rang prüfen.');
 text(3,'Finanzierung abwägen','Angebot A: 4 Jahre, Gesamtzahlungen 161.250 €, erste Rate 42.000 €. Angebot B: 5 Jahre, Gesamtzahlungen 163.500 €, konstante Rate 32.700 €. Gleiche Auszahlung 144.000 €. Jährliche Grenze 35.000 €. Empfehlen Sie ein Angebot mit Zahlen und Nachteil.','B hält 35.000 € ein (32.700 €); A überschreitet Grenze (42.000 €). B besser planbar, dafür 2.250 € höhere Gesamtzahlungen und ein Jahr länger verschuldet.');
 text(3,'Kritische Kennzahl','Beurteilen Sie: Ein niedrigerer anfänglicher Effektivzins ist immer das billigere Darlehen.','Falsch. Näherung berücksichtigt nicht vollständigen Tilgungs- und Zinsverlauf. Finanzierungskosten, jährliche und gesamte Abflüsse sowie Laufzeit zusätzlich vergleichen.');
-export const tasks=modules.flatMap(m=>m.tasks.map(t=>({...t,module:m.id})));export const byId=Object.fromEntries(tasks.map(t=>[t.id,t]));
+// Version 1.2: prüfungsnaher Kernkurs. Bestehende IDs und Antworten bleiben stabil.
+// Die alte Aufgabenbank bleibt ausschließlich für historische Datensätze erhalten.
+const sourceByModule=Object.fromEntries(modules.map(m=>[m.id,m]));
+function extra(mid,task){sourceByModule[mid].tasks.push(task);}
+// Ein zusammenhängendes Fallblatt statt vieler isolierter Einzelfragen.
+extra('sicherheit',{id:'sicherheit-31',afb:2,title:'Sechs Kreditfälle aus der Praxis',type:'match',bonus:false,
+ prompt:'Ordnen Sie jedem Kreditfall eine geeignete Kreditabsicherungsform zu. Nutzen Sie die unterschiedlichen Anforderungen der Unternehmen und die Bedingungen der Bank.',
+ items:[
+ 'ReLoop benötigt einen weiteren Investitionskredit. Auf dem Betriebsgrundstück besteht bereits ein freies, nicht an eine konkrete Forderung gebundenes Grundpfandrecht.',
+ 'Ein anderer Betrieb möchte mit seinem Grundstück ausschließlich die noch bestehende Forderung aus genau einem Darlehen absichern.',
+ 'Eine Fahrradwerkstatt finanziert einen Prüfstand. Er muss täglich eingesetzt werden; die Bank verlangt das Eigentum als Sicherheit.',
+ 'Ein Händler übergibt der Bank wertvolle Goldmünzen, die er betrieblich nicht benötigt. Das Eigentum soll bei ihm bleiben.',
+ 'Eine Gründerin besitzt keine ausreichenden Sachwerte. Ein finanzstarker Geschäftspartner verpflichtet sich gegenüber der Bank, für ihre Schulden einzustehen.',
+ 'ReLoop benötigt kurzfristig 12.000 €. Nach positiver Bonitätsprüfung verzichtet die Bank auf zusätzliche Sicherheiten.'
+ ],options:[securities[2],securities[4],securities[0],securities[5],securities[3],securities[1]],correct:[2,5,0,4,1,3],solution:'1. Grundschuld (§§ 1191, 1192 BGB): wiederverwendbar nach Sicherungsvereinbarung. 2. Hypothek (§ 1113 BGB): Forderungsbindung. 3. Sicherungsübereignung (§§ 929, 930 BGB): Eigentum Bank, Besitz/Nutzung beim Betrieb. 4. Verpfändung (§§ 1204, 1205 BGB): Eigentum Händler, unmittelbarer Besitz Bank. 5. Bürgschaft (§§ 765 ff. BGB): zusätzlicher Haftender. 6. Blankokredit (§ 488 BGB): keine zusätzliche Sicherheit.'});
+// Mehrschrittige Rechnung für beide Angebote statt drei kleinteiliger Einzelaufgaben.
+extra('vergleich',{id:'vergleich-18',afb:2,title:'ReLoop: Kreditangebote vollständig vergleichen',type:'number',bonus:false,
+ prompt:'ReLoop finanziert eine Anlage für 192.000 € (8 Jahre Nutzungsdauer, lineare Abschreibung). Angebot A: 200.000 € Nennbetrag, 96 % Auszahlung, 3 % Zins, 4 Jahre Ratentilgung. Angebot B: 192.000 € Nennbetrag, 100 % Auszahlung, 4 % Zins, 5 Jahre Annuität. Nutzen Sie die zuvor erstellten Pläne. Berechnen Sie für beide Angebote den anfänglichen Effektivzins, die Erfolgsbelastung im ersten Jahr, die gesamten Finanzierungskosten und den gesamten Geldmittelabfluss aus dem Darlehen. Aktivieren und verteilen Sie das Disagio linear; runden Sie Euro auf ganze Euro und Prozent auf zwei Nachkommastellen.',
+ fields:[['Anfänglicher Effektivzins A',4.17,'%'],['Anfänglicher Effektivzins B',4,'%'],['Erfolgsbelastung J1 A',32000,'€'],['Erfolgsbelastung J1 B',31680,'€'],['Finanzierungskosten A',af,'€'],['Finanzierungskosten B',bf,'€'],['Gesamter Geldmittelabfluss A',ab,'€'],['Gesamter Geldmittelabfluss B',bb,'€']].map(([label,answer,unit])=>({label,answer,unit,tol:.005})),
+ solution:`A: Effektivzins ≈ (6.000 € (Zinsen J1) + 8.000 € (Disagio) ÷ 4) ÷ 192.000 € (Auszahlung) · 100 = 4,17 %. B: 7.680 € (Zinsen J1) ÷ 192.000 € · 100 = 4,00 %.\nAfA = 192.000 € (Anschaffungskosten) ÷ 8 (Nutzungsdauer) = 24.000 €. Aufwand J1 A = 6.000 € (Zinsen) + 2.000 € (Disagioanteil) + 24.000 € (AfA) = 32.000 €. B = 7.680 € (Zinsen) + 24.000 € (AfA) = 31.680 €.\nFinanzierungskosten A = ${eur(az)} (Zinsen gesamt) + 8.000 € (Disagio) = ${eur(af)}; B = ${eur(bz)} (Zinsen gesamt) + 0 € = ${eur(bf)}.\nGeldmittelabfluss A = 200.000 € (Tilgung) + ${eur(az)} (Zinsen) = ${eur(ab)}; B = 192.000 € (Tilgung) + ${eur(bz)} (Zinsen) = ${eur(bb)}.`});
+const curriculum=[
+ ['basis',[3,4,5,8]],
+ ['sicherheit',[27,31,28,29,19,20,21,23,30,25]],
+ ['arten',[3,4,5,11,12,13,14,17]],
+ ['plaene',[5,6,7,8,9,10,11,13,15,17]],
+ ['effektiv',[3,6,7,8,9]],
+ ['erfolg',[10,3,4,6,11,12,13]],
+ ['vergleich',[3,4,5,18,9,11,12,14,17]],
+ ['test',[4,5,6,7,8,9,10,11,12]]
+];
+const activeIds=new Set(curriculum.flatMap(([id,nums])=>nums.map(n=>`${id}-${n}`)));
+export const allTasks=modules.flatMap(m=>m.tasks.map(t=>({...t,module:m.id})));
+export const byId=Object.fromEntries(allTasks.map(t=>[t.id,t]));
+const names={'basis':'Grundbegriffe der Fremdfinanzierung','sicherheit':'Kreditsicherheiten','arten':'Kredit- und Darlehensarten','plaene':'Zins- und Tilgungspläne','effektiv':'Anfänglicher Effektivzins','erfolg':'Liquiditäts- und Erfolgsbelastung','vergleich':'Komplexer Darlehensvergleich','test':'Abschlusstest'};
+const ordered=curriculum.map(([id,nums],index)=>({...sourceByModule[id],title:`${index+1}. ${names[id]}`,number:index+1,tasks:nums.map(n=>byId[`${id}-${n}`])}));
+export const archivedModules=ordered.map(m=>({...m,title:m.title+' – frühere Aufgaben (Archiv)',tasks:allTasks.filter(t=>t.module===m.id&&!activeIds.has(t.id))})).filter(m=>m.tasks.length);
+modules.splice(0,modules.length,...ordered);
+export const tasks=modules.flatMap(m=>m.tasks);
+export const portfolioModules=[...modules,...archivedModules];
 export const checklist=['Ich kann Kreditsicherheiten anhand von Beispielen unterscheiden und begründen.','Ich kann Eigentum, Besitz und Forderungsabhängigkeit erklären.','Ich kann Nennbetrag, Auszahlung und Disagio berechnen.','Ich kann Darlehensarten anhand von Tabellen erkennen.','Ich kann Zins- und Tilgungspläne aller drei Darlehensarten erstellen.','Ich kann den anfänglichen Effektivzins berechnen und einordnen.','Ich kann Liquiditäts- und Erfolgsbelastung unterscheiden und berechnen.','Ich kann Finanzierungsangebote anhand mehrerer Kriterien beurteilen.'];
 export const glossary=[['Bonität','Kreditwürdigkeit eines Kreditnehmers.'],['Akzessorisch','Abhängig vom Bestehen einer Forderung.'],['Grundschuld','Forderungsunabhängiges Grundpfandrecht.'],['Hypothek','Forderungsabhängiges Grundpfandrecht.'],['Sicherungsübereignung','Eigentumsübertragung zur Sicherheit bei fortbestehendem unmittelbarem Besitz des Schuldners.'],['Verpfändung','Bestellung eines Pfandrechts; bei beweglichen Sachen regelmäßig Übergabe.'],['Bürgschaft','Haftungsversprechen einer dritten Person für fremde Schuld.'],['Blankokredit','Darlehen ohne zusätzliche Sicherheit.'],['Eigentum','Rechtliche Herrschaft über eine Sache.'],['Besitz','Tatsächliche Herrschaft über eine Sache.'],['Besitzkonstitut','Vereinbarung eines Besitzmittlungsverhältnisses statt Übergabe.'],['Nennbetrag','Vereinbarte Darlehenssumme.'],['Disagio','Abschlag auf den Nennbetrag bei Auszahlung.'],['Zins','Preis der Kapitalüberlassung.'],['Tilgung','Rückzahlung der Schuld.'],['Annuität','Gleichbleibende Gesamtzahlung aus Zinsen und Tilgung.'],['Anfänglicher Effektivzins','Schulischer Näherungswert aus Zinsen des ersten Jahres, anteiligem Disagio und Auszahlung.'],['Liquidität','Zahlungsfähigkeit.'],['Erfolg','Ertrag abzüglich Aufwand.'],['Fristenkongruenz','Laufzeit der Finanzierung an Dauer der Kapitalbindung anpassen.'],['Kontokorrentkredit','Flexibler Kreditrahmen auf dem Geschäftskonto.'],['Lieferantenkredit','Kredit durch eingeräumtes Zahlungsziel.'],['Abschreibung','Periodische Verteilung der Anschaffungs- oder Herstellungskosten auf die Nutzungsdauer.']];

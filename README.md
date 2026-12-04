@@ -24,10 +24,10 @@ Alternativ: `TEACHER_CODE` mit einem einzigen mindestens 8 Zeichen langen, besse
 
 ## 3. Funktionen des Lernkurses
 
-- 8 Module, 124 Aufgaben (116 regulär, 8 Bonus), davon 12 im Abschlusstest. AFB-Angabe an jeder Aufgabe. Die prozentuale Verteilung wird in der Oberfläche nicht angezeigt.
-- Kreditsicherheiten: 28 reguläre Aufgaben + 2 Bonus, darunter viele Fallzuordnungen, rechtliche Grundlagen, Eigentum/Besitz, Grundschuld/Hypothek, Bürgschaft und Blankokredit.
+- 8 nummerierte Kapitel, 62 sichtbare Aufgaben (57 regulär, 5 Bonus), davon 9 im Abschlusstest. AFB-Angabe an jeder Aufgabe. Entsprechend der jüngsten didaktischen Vorgabe liegt der Schwerpunkt auf AFB II und III; das frühere feste Verhältnis 25/50/25 wurde nicht beibehalten. Die prozentuale Verteilung wird in der Oberfläche nicht angezeigt.
+- Kreditsicherheiten: 9 reguläre Aufgaben + 1 Bonus, darunter ein Fallblatt mit sechs Kreditfällen, eine Fehleranalyse und eine Besitz-/Eigentumsaufgabe, rechtliche Grundlagen, Eigentum/Besitz, Grundschuld/Hypothek, Bürgschaft und Blankokredit.
 - Grundbegriffe, Auszahlung/Disagio; Darlehensarten und Tabelleninterpretation; vollständige Tilgungspläne; anfänglicher Effektivzins; Liquidität und Erfolgsbelastung; komplexer Vergleich mit ReLoop-Fall.
-- Einfach- und Mehrfachauswahl, Richtig/Falsch, Zuordnung per Drag-and-drop oder Auswahlfeld/Tap, Reihenfolge per Drag-and-drop oder Pfeiltasten, numerische Eingabefelder, interaktive Tilgungstabellen, Freitext zur Selbstkorrektur.
+- Einfachauswahl, Zuordnung per Drag-and-drop oder Auswahlfeld/Tap, numerische Eingabefelder, interaktive Tilgungstabellen, Freitext zur Selbstkorrektur. Alle Aufgaben eines Kapitels sind untereinander sichtbar, einzeln prüfbar und nummeriert (z. B. 4.1, 4.2). Das Aufgabenverzeichnis scrollt zur gewünschten Aufgabe statt eine Einzelansicht zu öffnen.
 - Deutsches Zahlenformat, ganze Euro bzw. zwei Nachkommastellen; kaufmännische Rundung und Ausgleich der Restschuld in der Schlussrate. Numerische Lösungen werden pro Feld geprüft. Freitext wird nicht automatisch bewertet, sondern nach eigenem Vergleich mit Musterlösung abgehakt. Die Musterlösung ist nach Bestätigung jederzeit abrufbar.
 - Interaktive SVG-Schaubilder, Darlehensdiagramme mit Reglern für Nennbetrag, Zins und Laufzeit, Disagio-Labor. Glossar mit 23 Fachbegriffen, acht Kompetenzen zur Selbsteinschätzung (1–5, abhakbar und wieder öffnbar).
 - XP, Level, Auszeichnungen, Shop mit 16 Gegenständen (5 Avatare, 5 Outfits, 6 Begleiter einschließlich „ohne Begleiter“); ausgerüsteter Avatar im Kopfbereich; XP werden je Aufgabe nur einmal vergeben. Nach Lösungseinblick und bei Selbstbewertung reduzierte XP. Einkäufe werden vom verfügbaren XP-Guthaben abgezogen, ändern das erreichte Level aber nicht.
@@ -35,12 +35,32 @@ Alternativ: `TEACHER_CODE` mit einem einzigen mindestens 8 Zeichen langen, besse
 - Lernportfolio als direkt erzeugtes A4-PDF: bearbeitete Aufgaben, Aufgabenangaben, eigene Antworten, Prüfstatus und Selbsteinschätzung. Auch gespeicherte Entwürfe und falsche Antworten sind enthalten; Musterlösungen werden nicht automatisch exportiert. Deutsche Umlaute, € sowie · und ÷ werden unterstützt; außerhalb der Standard-PDF-Schrift liegende Sonderzeichen können vereinfacht dargestellt werden. Kein externer PDF-Dienst.
 - Lehrerbereich: Schülerkonten der eigenen Klasse, erledigte Aufgaben, XP, Teststand, Aktivität, Detailansicht mit Antworten und PDF, individueller Reset, Klassenreset, Kontolöschung und Passwort-Reset. Temporäres Passwort wird einmal angezeigt und muss beim nächsten Login geändert werden. Fortschritt löschen bedeutet auch XP, Gegenstände und Selbsteinschätzung löschen. Konten bleiben beim Klassenreset bestehen.
 
-### Ergänzungen vom 04.12.2026 (Version 1.1)
+### Übernommene Ergänzungen aus Version 1.1
 
 - Systematik der Kreditsicherheiten als Baum und Vergleichstabelle einschließlich BGB-Verweisen. Virtuelle Live-Demonstration mit vier Phasen (vor Aufnahme, laufender Kredit, Rückzahlung, alternativ Zahlungsausfall) und vier Absicherungsformen. Vergleich Sicherungsübereignung/Verpfändung und Grundschuld/Hypothek.
-- Fehlersuche mit sechs zu korrigierenden Aussagen sowie eine vertiefende Beurteilung. Die zusätzlichen acht regulären Aufgaben nutzen die bestehende XP-, Prüf- und PDF-Logik.
+- Fehlersuche mit sechs zu korrigierenden Aussagen sowie eine vertiefende Beurteilung. Diese Aufgaben nutzen weiterhin die bestehende XP-, Prüf- und PDF-Logik.
 - Übersicht zu Aufwand/Auszahlung und interaktives Vergleichslabor für alle drei Darlehensarten: Nennbetrag, Zinssatz, Disagio, Laufzeit und Betrachtungsjahr sind veränderbar. Abschreibung über acht Jahre, auch nach Kreditende. Identische Konditionen, Auszahlung entspricht Anschaffungskosten; Rundung auf volle Euro.
 - Aktualisierung eines bestehenden Deployments: Dateien im bisherigen Repository ersetzen und neu deployen. Bestehende Aufgaben-IDs, Speicherstruktur und Netlify-Blobs-Konfiguration sind unverändert. Kein neuer Lehrercode und keine Migration erforderlich. Die Zahl der verfügbaren Aufgaben und damit der Prozentwert des Lernfortschritts ändert sich. Die Demonstrationen selbst zählen nicht als Aufgaben; die verknüpften Übungen werden gespeichert.
+
+### Version 1.2 – prüfungsnaher Kernkurs (04.12.2026)
+
+| Kapitel | Regulär | Bonus |
+|---|---:|---:|
+| 1. Grundbegriffe der Fremdfinanzierung | 4 | 0 |
+| 2. Kreditsicherheiten | 9 | 1 |
+| 3. Kredit- und Darlehensarten | 7 | 1 |
+| 4. Zins- und Tilgungspläne | 9 | 1 |
+| 5. Anfänglicher Effektivzins | 4 | 1 |
+| 6. Liquiditäts- und Erfolgsbelastung | 7 | 0 |
+| 7. Komplexer Darlehensvergleich | 8 | 1 |
+| 8. Abschlusstest | 9 | 0 |
+| **Gesamt** | **57** | **5** |
+
+- Aufgabenanzahl gegenüber Version 1.1 halbiert. Isolierte Definitionsabfragen und redundante Fälle entfallen; mehrschrittige Rechnungen, vollständige Tilgungspläne und Beurteilungen bleiben im Zentrum. Zwei neue zusammenhängende Aufgaben ersetzen kleinteilige Einzelübungen. Die beiden grundlegenden Zuordnungsaufgaben bleiben wegen ihrer direkten Anbindung an die Schaubilder erhalten. Erklärungen, Rechenlabore, Glossar, XP-Shop und Selbsteinschätzung bleiben erhalten.
+- Reihenfolge anhand des Skripts „Darlehen_2026_Skript.pdf“: Grundbegriffe (S. 2), Kreditsicherheiten (S. 3–6), Darlehens-/Kreditarten (S. 7–8), Zins- und Tilgungspläne / Vergleich und Vor- und Nachteile (S. 10–20), Effektivzins (S. 22–27), Liquidität/Erfolg und komplexer Vergleich (S. 28–36), Abschlusstest.
+- Die Aufgaben sind fortlaufend untereinander angeordnet. Eingaben in unterschiedlichen Aufgaben werden separat gespeichert; Prüfen, Lösung anzeigen und Selbstkorrektur aktualisieren nur die betreffende Aufgabe. Die eingebundenen Schaubilder bleiben dabei erhalten.
+- Update auf demselben Netlify-Projekt: Dateien ersetzen und neu deployen. Keine neuen Umgebungsvariablen oder Datenbankmigration. Die IDs unveränderter Aufgaben bleiben bestehen. Die 64 nicht mehr sichtbaren Aufgaben aus v1.1 bleiben in der internen Aufgabenbank zur Zuordnung historischer Antworten. Alte Antworten, XP und erworbene Gegenstände bleiben erhalten; bereits bearbeitete entfernte Aufgaben erscheinen im PDF-Portfolio und in Lehrerdetails als Archiv. Sie zählen nicht mehr zur aktuellen Fortschrittsquote; diese kann sich beim Update ändern. Neue Aufgaben haben neue IDs. Für neue Konten stehen nur die 62 Aufgaben des Kernkurses in der Oberfläche zur Verfügung. Beim Zurücksetzen des Fortschritts werden auch alte Daten gelöscht.
+- Vor dem Aktualisieren sollen alle Nutzer ihre Antworten speichern. Wie bisher nach Gerätewechsel auf gespeicherten Stand achten; ein paralleler Bearbeitungskonflikt erfordert ggf. erneutes Prüfen der Eingabe.
 
 ## 4. Technische Architektur, Datenschutz und Betrieb
 
@@ -70,18 +90,18 @@ Dann `http://127.0.0.1:8765` öffnen. Der Mock-Lehrercode ist `Local-Test-Code-1
 
 Dateien: `public/course.mjs` enthält Definitionen, Aufgaben und Musterlösungen; `public/engine.mjs` Bewertungslogik, XP und Checkliste; `public/visuals.mjs` Schaubilder und Avatare; `public/app.mjs` UI; `public/pdf.mjs` Portfolio; `lib/service.mjs` Backend; `netlify/functions/api.mjs` Netlify-Adapter. Bei Änderungen Aufgaben-IDs stabil halten, damit vorhandene Fortschritte zugeordnet bleiben. Alle Tests nach Änderungen ausführen. Die Version der Blobs-Bibliothek ist festgesetzt; die Paketinstallation muss beim Netlify-Build erfolgen (kein `node_modules` und kein erzeugtes Lockfile im ZIP).
 
-### Prüfnachweis (Stand 03.12.2026)
+### Prüfnachweis (Stand 04.12.2026)
 
-- Inhaltsprüfung: alle 124 Aufgaben technisch geprüft, AFB-Verteilung der regulären Aufgaben je Modul und 11 vollständige Tilgungspläne geprüft. Erweiterungstests prüfen die Besitz-/Eigentumsphasen, die Jahreswerte sowie die vollständige Verteilung von Disagio und AfA für sämtliche Reglerkombinationen. Lokaler Oberflächentest mit simuliertem Gast-Backend in Desktop- und Mobilansicht. Testdaten: korrekte Antworten werden akzeptiert, leere Antworten werden nicht akzeptiert. Zahlenformat und XP-Logik getestet.
+- Inhaltsprüfung: alle 62 sichtbaren Aufgaben technisch geprüft, Kapitelreihenfolge, AFB-Kennzeichnung und 11 Tilgungspläne geprüft. Erweiterungstests prüfen die Besitz-/Eigentumsphasen, die Jahreswerte sowie die vollständige Verteilung von Disagio und AfA für sämtliche Reglerkombinationen. Lokaler Oberflächentest mit simuliertem Gast-Backend in Desktop- und Mobilansicht. Testdaten: korrekte Antworten werden akzeptiert, leere Antworten werden nicht akzeptiert. Zahlenformat und XP-Logik getestet.
 - Backend-Integrationstest mit lokalem MemoryStore: Registrierung, doppelte Nicknamen, getrennte Klassen, Lehrercodes, Sitzungsprüfung, Mehrgeräte-Login, Passwortwechsel/-Reset, XP, Klassenreset und Kontolöschung. Tests erfolgreich.
-- Chromium-Oberflächentest bei Desktop- und Smartphone-Breite mit lokal eingebundener Oberfläche und Mock-Backend: Navigation, Aufgabenprüfung, Musterlösungsdialog, Tabellenlayout, Gastimport, Schülerregistrierung, Lehrerregistrierung, Lehrerdetails, Passwort-Reset. Getestet ohne tatsächlichen Netz-Deploy; Browsernavigation zu lokalen URLs war in der Erstellungsumgebung gesperrt. Keine echten Android-/iOS-/Safari-Gerätetests durchgeführt. PDF programmgesteuert erzeugt, Textausgabe kontrolliert und gerendert.
+- Chromium-Oberflächentest bei Desktop- und Smartphone-Breite mit lokal eingebundener Oberfläche und Mock-Backend: Version 1.2: fortlaufende Aufgabenliste, getrennte Eingabefelder und Radio-Gruppen, unabhängiger Entwurf mehrerer Aufgaben, Aufgabenprüfung, Musterlösungsdialog inklusive Abbruch, Selbstprüfung, Navigation, Tabellenlayout und horizontale Seitenbreite. Die Konten- und Klassenfunktionen wurden erneut per Backend-Test geprüft. Getestet ohne tatsächlichen Netz-Deploy; Browsernavigation zu lokalen URLs war in der Erstellungsumgebung gesperrt. Keine echten Android-/iOS-/Safari-Gerätetests durchgeführt. PDF programmgesteuert erzeugt; historische Einträge werden im Archivabschnitt exportiert.
 - **Nicht getestet:** tatsächlicher Netlify-Build und Live-Blobs-Verbindung. npm-Registry war in der Erstellungsumgebung nicht erreichbar. Die API-Verwendung und Paketversion entsprechen der verfügbaren Netlify-Dokumentation und dem Changelog; vor Nutzung den Live-Smoke-Test aus Abschnitt 1 durchführen.
 
 ## 6. Fachliche Grundlage und KI-Nachweis
 
-Fachlicher Rahmen: hochgeladenes Skript „Darlehen_2025_Skript(1).pptx“, „Darlehen_Übung_Lös(1).docx“, korrigierte Übungsaufgaben und komplexes Musterbeispiel (Word und PowerPoint). Die bisherigen Präzisierungen zu Kreditsicherheiten, Disagio, jährlichem Schuldendienst, Zinsrechnung, Erfolgsbelastung und schulischem anfänglichem Effektivzins wurden berücksichtigt. Die Aufgaben verwenden andere Beträge und Fälle. Die Grundschuld/Hypothek-Darstellung ist bewusst auf Prüfungsniveau reduziert; die Verwertung setzt die jeweiligen gesetzlichen/vertraglichen Voraussetzungen voraus. Für Bilanzierungsrechnungen wird aktiviertes und linear verteiltes Disagio ausdrücklich unterstellt. Keine exakte gesetzliche Effektivzins- oder IRR-Rechnung. Keine unüberprüften realen Kreditangebote. Ursprüngliche Bilder aus dem Skript wurden wegen der Veröffentlichung über GitHub nicht übernommen; die Oberfläche verwendet eigene SVG-Schaubilder und systemseitige Icons/Emoji.
+Fachlicher Rahmen: aktualisiertes Skript „Darlehen_2026_Skript.pdf“ und ursprüngliches Skript „Darlehen_2025_Skript(1).pptx“, „Darlehen_Übung_Lös(1).docx“, korrigierte Übungsaufgaben und komplexes Musterbeispiel (Word und PowerPoint). Die bisherigen Präzisierungen zu Kreditsicherheiten, Disagio, jährlichem Schuldendienst, Zinsrechnung, Erfolgsbelastung und schulischem anfänglichem Effektivzins wurden berücksichtigt. Die Aufgaben verwenden andere Beträge und Fälle. Die Grundschuld/Hypothek-Darstellung ist bewusst auf Prüfungsniveau reduziert; die Verwertung setzt die jeweiligen gesetzlichen/vertraglichen Voraussetzungen voraus. Für Bilanzierungsrechnungen wird aktiviertes und linear verteiltes Disagio ausdrücklich unterstellt. Keine exakte gesetzliche Effektivzins- oder IRR-Rechnung. Keine unüberprüften realen Kreditangebote. Ursprüngliche Bilder aus dem Skript wurden wegen der Veröffentlichung über GitHub nicht übernommen; die Oberfläche verwendet eigene SVG-Schaubilder und systemseitige Icons/Emoji.
 
-KI-Nachweis wie gewünscht am Ende der Website (03.12.2026, ChatGPT GPT-6.2). Die Lehrkraft muss vor Veröffentlichung die eigene fachliche und redaktionelle Prüfung sowie die finale Auswahl bestätigen. Weiterführende Informationen:
+KI-Nachweis wie gewünscht am Ende der Website (03.12.2026 und 04.12.2026, ChatGPT GPT-6.2). Die Lehrkraft muss vor Veröffentlichung die eigene fachliche und redaktionelle Prüfung sowie die finale Auswahl bestätigen. Weiterführende Informationen:
 
 - BGB: https://www.gesetze-im-internet.de/bgb/
 - Netlify Blobs: https://docs.netlify.com/build/data-and-storage/netlify-blobs/

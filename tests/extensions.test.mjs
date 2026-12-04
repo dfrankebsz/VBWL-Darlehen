@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {annualEffects,ownershipState,drawEffects,drawOwnership,securityOverview,effectsVisual} from '../public/extensions.mjs';
-import {byId,tasks} from '../public/course.mjs';
+import {byId,tasks,allTasks,modules,archivedModules} from '../public/course.mjs';
 import {evaluate,apply,starter,stats} from '../public/engine.mjs';
 test('Besitz und Eigentum in allen Phasen',()=>{
  for(const mode of ['S','P','B','N'])for(let phase=0;phase<=3;phase++){
@@ -27,7 +27,7 @@ test('Liquidität und Erfolg: Jahreswerte und vollständige Verteilung',()=>{
  assert(drawEffects(100000,4,4,4,5).includes('Nach Ende der Kreditlaufzeit'));
 });
 test('Verknüpfungen, neue Aufgaben und alter Fortschritt',()=>{
- for(const h of [securityOverview(),effectsVisual()])for(const m of h.matchAll(/data-task="([^"]+)"/g))assert(byId[m[1]],m[1]);
+ for(const h of [securityOverview(),effectsVisual()])for(const m of h.matchAll(/data-task="([^"]+)"/g))assert(tasks.some(t=>t.id===m[1]),m[1]);
  const s=starter();apply(s,{type:'check',id:'sicherheit-1',value:0});let prev=stats(s).earned;
- const t=byId['sicherheit-29'];assert.equal(t.type,'match');assert(!evaluate(t,[0,0,0,0,0,0]).ok);apply(s,{type:'check',id:t.id,value:[4,3,1,5,2,0]});assert.equal(stats(s).earned,prev+20);assert(s.records['sicherheit-1'].complete);assert.equal(tasks.length,124);
+ const t=byId['sicherheit-29'];assert.equal(t.type,'match');assert(!evaluate(t,[0,0,0,0,0,0]).ok);apply(s,{type:'check',id:t.id,value:[4,3,1,5,2,0]});assert.equal(stats(s).earned,prev+20);assert(s.records['sicherheit-1'].complete);assert.equal(tasks.length,62);assert.equal(allTasks.length,126);assert(archivedModules.some(m=>m.tasks.some(t=>t.id==='sicherheit-1')));assert.equal(stats(s).done,1);
 });
